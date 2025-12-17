@@ -1,0 +1,4 @@
+images {
+  image: "/assets/images/christmas-bell-dummy.png"
+}
+extrude_borders: 2

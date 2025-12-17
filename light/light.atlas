@@ -1,0 +1,43 @@
+animations {
+  id: "red"
+  images {
+    image: "/assets/images/christmas-light-dummy-red.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+}
+animations {
+  id: "black"
+  images {
+    image: "/assets/images/christmas-light-dummy-black.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+}
+animations {
+  id: "green"
+  images {
+    image: "/assets/images/christmas-light-dummy-green.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+}
+animations {
+  id: "blue"
+  images {
+    image: "/assets/images/christmas-light-dummy-blue.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+}
+animations {
+  id: "white"
+  images {
+    image: "/assets/images/christmas-light-dummy-white.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+}
+animations {
+  id: "yellow"
+  images {
+    image: "/assets/images/christmas-light-dummy-yellow.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+}
+extrude_borders: 2

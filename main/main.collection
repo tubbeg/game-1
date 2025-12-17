@@ -1,0 +1,72 @@
+name: "main"
+instances {
+  id: "bell"
+  prototype: "/bell/bell.go"
+  position {
+    x: 835.0
+    y: 379.0
+  }
+}
+instances {
+  id: "light3"
+  prototype: "/light/light.go"
+  position {
+    x: 753.0
+    y: 249.0
+  }
+}
+instances {
+  id: "light1"
+  prototype: "/light/light.go"
+  position {
+    x: 849.0
+    y: 249.0
+  }
+}
+instances {
+  id: "light2"
+  prototype: "/light/light.go"
+  position {
+    x: 936.0
+    y: 249.0
+  }
+}
+instances {
+  id: "lumen_counter"
+  prototype: "/lumen_counter/lumen_counter.go"
+  position {
+    x: 405.0
+    y: 426.0
+  }
+}
+instances {
+  id: "roll"
+  prototype: "/roll/roll.go"
+}
+scale_along_z: 0
+embedded_instances {
+  id: "go"
+  data: "components {\n"
+  "  id: \"main\"\n"
+  "  component: \"/main/main.script\"\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"background\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"background\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/main/main.atlas\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "  position {\n"
+  "    z: -0.5\n"
+  "  }\n"
+  "}\n"
+  ""
+  position {
+    x: 640.0
+    y: 360.0
+  }
+}
