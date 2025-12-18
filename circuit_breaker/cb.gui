@@ -1,4 +1,4 @@
-script: "/roll/roll.gui_script"
+script: "/circuit_breaker/cb.gui_script"
 fonts {
   name: "rf"
   font: "/assets/fonts/rf.font"
@@ -18,7 +18,7 @@ nodes {
     z: 0.0
   }
   type: TYPE_BOX
-  id: "box"
+  id: "switch"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
@@ -39,7 +39,7 @@ nodes {
   text: "roll"
   font: "rf"
   id: "text"
-  parent: "box"
+  parent: "switch"
   inherit_alpha: true
   outline_alpha: 0.0
 }
@@ -62,7 +62,7 @@ nodes {
     z: 0.337
   }
   type: TYPE_BOX
-  id: "box1"
+  id: "wire"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
@@ -80,7 +80,7 @@ nodes {
   text: "10/10"
   font: "rf"
   id: "text1"
-  parent: "box1"
+  parent: "wire"
   inherit_alpha: true
 }
 material: "/builtins/materials/gui.material"

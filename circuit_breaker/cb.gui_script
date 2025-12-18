@@ -15,20 +15,23 @@ function update(self, dt)
 end
 
 function on_message(self, message_id, message, sender)
-	-- Add message-handling code here
-	-- Learn more: https://defold.com/manuals/message-passing/
-	-- Remove this function if not needed
+	if message_id == hash("new_watt") then
+		local tn = gui.get_node("text1")
+		local current = message.current
+		local new_text = tostring(current)
+		gui.set_text(tn, new_text)
+	end
 end
 
 function on_input(self, action_id, action)
 	if action_id == hash("touch") and action.pressed then
-		local box = gui.get_node("box")
-		if gui.pick_node(box, action.x, action.y) then
-			--msg.post("lumen_counter", "update_score", {new_score=1337})
-			--msg.post("light1", "roll")
-			--msg.post("light2", "roll")
-			--msg.post("light3", "roll")
+		local sw = gui.get_node("switch")
+		local w = gui.get_node("wire")
+		if gui.pick_node(sw, action.x, action.y) then
 			msg.post("calculator", "calc_score")
+		end
+		if gui.pick_node(w, action.x, action.y) then
+			msg.post("calculator", "cache_watts")
 		end
 	end
 end

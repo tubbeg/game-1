@@ -4,6 +4,11 @@ function init(self)
 	msg.post("light3", "select_pattern", {new_pattern=3})
 	self.score = nil
 	self.total_score = 0
+	self.watts = {current=15, cache=0}
+	self.bells = {bell_1=1}
+	msg.post("circuit_breaker#cb", "new_watt",self.watts)
+	local match_msg = {total=self.total_score, current=self.watts.current}
+	msg.post("match_state","updated_total_score", match_msg)
 end
 
 function final(self)
@@ -199,11 +204,24 @@ local function calc_score(score, watts)
 	return calc_scores_with_map(score, score_map_3)
 end
 
+local function calc_bell(bells)
+	local bonus = 0
+	for _,bell in pairs(bells) do
+		bonus = bonus + bell
+	end
+	return bonus
+end
+
 function update(self, dt)
 	if scoring_has_started(self.score) then
-		self.total_score = self.total_score + calc_score(self.score)
+		local cache = self.watts.cache
+		local new_score = calc_score(self.score, cache) + calc_bell(self.bells)
+		self.total_score = self.total_score + new_score
 		self.score = nil
+		self.watts.cache = 0
 		msg.post("lumen_counter","update_score", {new_score=self.total_score})
+		local match_msg = {total=self.total_score, current=self.watts.current}
+		msg.post("match_state","updated_total_score", match_msg)
 	end
 end
 
@@ -220,15 +238,25 @@ function on_message(self, message_id, message, sender)
 	if message_id == hash("calc_score") then
 		--IMPORTANT : DO NOT USE "set_light" AS A MESSAGE
 		--THERE'S A BUG IN DEFOLD
-		msg.post("light1", "set_xmas_light")
-		msg.post("light2", "set_xmas_light")
-		msg.post("light3", "set_xmas_light")
+		if self.watts.cache >= 1 then
+			msg.post("light1", "set_xmas_light")
+			msg.post("light2", "set_xmas_light")
+			msg.post("light3", "set_xmas_light")
+		end
 	end
 	if message_id == hash("add_xmas_light") then
 		if not self.score then
 			self.score = {}
 		end
 		self.score[message.light] = message.add_xmas_light
+	end
+	if message_id == hash("cache_watts") then
+		if self.watts.current >= 1 and self.watts.cache < 3 then
+			self.watts.current = self.watts.current - 1
+			self.watts.cache = self.watts.cache + 1
+			local watts_msg = { current=self.watts.current }
+			msg.post("circuit_breaker#cb", "new_watt",watts_msg)
+		end
 	end
 end
 

@@ -40,12 +40,16 @@ instances {
   }
 }
 instances {
-  id: "roll"
-  prototype: "/roll/roll.go"
+  id: "circuit_breaker"
+  prototype: "/circuit_breaker/circuit_breaker.go"
 }
 instances {
   id: "calculator"
   prototype: "/calculator/calculator.go"
+}
+instances {
+  id: "match_state"
+  prototype: "/match_state/match_state.go"
 }
 scale_along_z: 0
 embedded_instances {

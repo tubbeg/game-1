@@ -16,6 +16,7 @@ local function calc_pattern(color_counts)
 	local pattern = {}
 	local pattern_size = 0
 	while pattern_size < max_length do
+		math.randomseed(socket.gettime()*10000)
 		local random_color = colors[math.random(1,7)]
 		pattern_size = pattern_size + insert_color(pattern, random_color, "green", color_counts)
 		pattern_size = pattern_size + insert_color(pattern, random_color, "yellow", color_counts)
@@ -77,48 +78,9 @@ local function init_light_patterns(max)
 	return patterns
 end
 
-local function debug_count_patterns(patterns)
-	local pattern_i = 0
-	for _,pattern in pairs(patterns) do
-		pattern_i = pattern_i + 1
-		local color_count =
-		{
-			["white"]=0,
-			["blue"]=0,
-			["red"]=0,
-			["green"]=0,
-			["yellow"]=0,
-			["orange"]=0,
-			["black"]=0
-		}
-		local function add_color(cr,c)
-			if cr == c then
-				color_count[c] = color_count[c] + 1
-			end
-		end
-		for _,color in pairs(pattern) do
-			add_color(color, "white")
-			add_color(color, "red")
-			add_color(color, "green")
-			add_color(color, "black")
-			add_color(color, "blue")
-			add_color(color, "yellow")
-			add_color(color, "orange")
-		end
-		print("Counted colors in pattern ", pattern_i, ". Result: ")
-		print("white:", color_count["white"])
-		print("blue:", color_count["blue"])
-		print("red:", color_count["red"])
-		print("green:", color_count["green"])
-		print("yellow:", color_count["yellow"])
-		print("orange:", color_count["orange"])
-		print("black:", color_count["black"])
-	end
-end
-
 function init(self)
 	self.patterns = init_light_patterns()
-	debug_count_patterns(self.patterns)
+	--debug_count_patterns(self.patterns)
 	self.current_pattern = 1
 	--msg.post(".", "acquire_input_focus")
 end
@@ -145,6 +107,7 @@ function fixed_update(self, dt)
 end
 
 local function select_new_color(pattern)
+	math.randomseed(socket.gettime()*10000)
 	return pattern[math.random(1,max_length)]
 end
 
