@@ -24,10 +24,11 @@ function on_input(self, action_id, action)
 	if action_id == hash("touch") and action.pressed then
 		local box = gui.get_node("box")
 		if gui.pick_node(box, action.x, action.y) then
-			msg.post("lumen_counter", "update-score", {new_score=1337})
-			msg.post("light1", "roll")
-			msg.post("light2", "roll")
-			msg.post("light3", "roll")
+			--msg.post("lumen_counter", "update_score", {new_score=1337})
+			--msg.post("light1", "roll")
+			--msg.post("light2", "roll")
+			--msg.post("light3", "roll")
+			msg.post("calculator", "calc_score")
 		end
 	end
 end

@@ -1,0 +1,180 @@
+function init(self)
+	msg.post("light1", "select_pattern", {new_pattern=1})
+	msg.post("light2", "select_pattern", {new_pattern=2})
+	msg.post("light3", "select_pattern", {new_pattern=3})
+	self.score = nil
+	self.total_score = 0
+end
+
+function final(self)
+	-- Add finalization code here
+	-- Learn more: https://defold.com/manuals/script/
+	-- Remove this function if not needed
+end
+
+local function scoring_has_started(score)
+	if score then
+		local i = 0
+		for _,_ in pairs(score) do
+			i = i + 1
+		end
+		return i == 3
+	end
+	return false
+end
+
+local function all_black(score)
+	return score[1] == "black" and score[2] == "black" and score[3] == "black"
+end
+
+local function all_black_bonus(score)
+	return score[1] == "black" and score[2] == "black" and score[3] == "white"
+end
+
+local function is_orange_or_yellow_or_green(color)
+	return color == "green" or color == "orange" or color == "yellow"
+end
+
+local function orangeish_and_green(score)
+	return
+		is_orange_or_yellow_or_green(score[1]) and
+		is_orange_or_yellow_or_green(score[2]) and
+		is_orange_or_yellow_or_green(score[3])
+end
+
+local function orangeish_and_green_bonus(score)
+	return
+	is_orange_or_yellow_or_green(score[1]) and
+	is_orange_or_yellow_or_green(score[2]) and
+	score[3] == "white"
+end
+
+local function is_orange_score(score)
+	return score[1] == "orange" and score[2] == "orange" and score[3] == "orange"
+end
+
+local function is_orange_score_bonus(score)
+	return score[1] == "orange" and score[2] == "orange" and score[3] == "white"
+end
+
+local function all_yellow(score)
+	return score[1] == "yellow" and score[2] == "yellow" and score[3] == "yellow"
+end
+
+local function all_yellow_bonus(score)
+	return score[1] == "yellow" and score[2] == "yellow" and score[3] == "white"
+end
+
+local function all_green(score)
+	return score[1] == "green" and score[2] == "green" and score[3] == "green"
+end
+
+local function all_green_bonus(score)
+	return score[1] == "green" and score[2] == "green" and score[3] == "white"
+end
+
+local function red_or_blue(color)
+	return color == "red" or color == "blue"
+end
+
+local function all_red_or_blue(score)
+	return
+		red_or_blue(score[1]) and
+		red_or_blue(score[2]) and
+		red_or_blue(score[3])
+end
+
+local function all_red_or_blue_bonus(score)
+	return
+	red_or_blue(score[1]) and
+	red_or_blue(score[2]) and
+	score[3] == "white"
+end
+
+
+local function all_red(score)
+	return score[1] == "red" and score[2] == "red" and score[3] == "red"
+end
+
+local function all_red_bonus(score)
+	return score[1] == "red" and score[2] == "red" and score[3] == "white"
+end
+
+local function all_blue(score)
+	return score[1] == "blue" and score[2] == "blue" and score[3] == "blue"
+end
+
+local function all_blue_bonus(score)
+	return score[1] == "blue" and score[2] == "blue" and score[3] == "white"
+end
+
+local function calc_score(score)
+	if all_black(score) then return 2 end
+	if all_black_bonus(score) then return 4 end
+	if orangeish_and_green(score) then return 10 end
+	if orangeish_and_green_bonus(score) then return 20 end
+	if is_orange_score(score) then return 20 end
+	if is_orange_score_bonus(score) then return 40 end
+	if all_yellow(score) then return 40 end
+	if all_yellow_bonus(score) then return 80 end
+	if all_green(score) then return 60 end
+	if all_green_bonus(score) then return 120 end
+	if all_red_or_blue(score) then return 200 end
+	if all_red_or_blue_bonus(score) then return 400 end
+	if all_red(score) then return 300 end
+	if all_red_bonus(score) then return 600 end
+	if all_blue(score) then return 1000 end
+	if all_blue_bonus(score) then return 5000 end
+	return 0
+end
+
+function update(self, dt)
+	if scoring_has_started(self.score) then
+		self.total_score = self.total_score + calc_score(self.score)
+		self.score = nil
+		msg.post("lumen_counter","update_score", {new_score=self.total_score})
+	end
+end
+
+function fixed_update(self, dt)
+	-- This function is called if 'Fixed Update Frequency' is enabled in the Engine section of game.project
+	-- Can be coupled with fixed updates of the physics simulation if 'Use Fixed Timestep' is enabled in
+	-- Physics section of game.project
+	-- Add update code here
+	-- Learn more: https://defold.com/manuals/script/
+	-- Remove this function if not needed
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("calc_score") then
+		--IMPORTANT : DO NOT USE "set_light" AS A MESSAGE
+		--THERE'S A BUG IN DEFOLD
+		msg.post("light1", "set_xmas_light")
+		msg.post("light2", "set_xmas_light")
+		msg.post("light3", "set_xmas_light")
+	end
+	if message_id == hash("add_xmas_light") then
+		if not self.score then
+			self.score = {}
+		end
+		self.score[message.light] = message.add_xmas_light
+	end
+end
+
+function on_input(self, action_id, action)
+	-- Add input-handling code here. The game object this script is attached to
+	-- must have acquired input focus:
+	--
+	--    msg.post(".", "acquire_input_focus")
+	--
+	-- All mapped input bindings will be received. Mouse and touch input will
+	-- be received regardless of where on the screen it happened.
+	-- Learn more: https://defold.com/manuals/input/
+	-- Remove this function if not needed
+end
+
+function on_reload(self)
+	-- Add reload-handling code here
+	-- Learn more: https://defold.com/manuals/hot-reload/
+	-- Remove this function if not needed
+end

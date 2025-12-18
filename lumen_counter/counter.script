@@ -22,7 +22,7 @@ function fixed_update(self, dt)
 end
 
 function on_message(self, message_id, message, sender)
-	if message_id == hash("update-score") then
+	if message_id == hash("update_score") then
 		self.score = message.new_score
 	end
 end

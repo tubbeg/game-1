@@ -1,4 +1,126 @@
+
+local max_length = 72
+local colors = {"green","yellow","blue","red","white","orange","black"}
+
+local function insert_color(pattern,random_color,color_str,color_counts)
+	if random_color == color_str and color_counts[color_str] >= 1 then
+		table.insert(pattern, color_str)
+		color_counts[color_str] = color_counts[color_str] - 1
+		return 1
+	end
+	return 0
+end
+
+local function calc_pattern(color_counts)
+	-- if there are any bugs then they are likely to appear here
+	local pattern = {}
+	local pattern_size = 0
+	while pattern_size < max_length do
+		local random_color = colors[math.random(1,7)]
+		pattern_size = pattern_size + insert_color(pattern, random_color, "green", color_counts)
+		pattern_size = pattern_size + insert_color(pattern, random_color, "yellow", color_counts)
+		pattern_size = pattern_size + insert_color(pattern, random_color, "blue", color_counts)
+		pattern_size = pattern_size + insert_color(pattern, random_color, "red", color_counts)
+		pattern_size = pattern_size + insert_color(pattern, random_color, "white", color_counts)
+		pattern_size = pattern_size + insert_color(pattern, random_color, "orange", color_counts)
+		pattern_size = pattern_size + insert_color(pattern, random_color, "black", color_counts)
+	end
+	return pattern
+end
+
+local function create_pattern_1()
+	local color_count =
+	{
+		["white"]=0,
+		["blue"]=2,
+		["red"]=8,
+		["green"]=6,
+		["yellow"]=11,
+		["orange"]=17,
+		["black"]=28
+	}
+	return calc_pattern(color_count)
+end
+local function create_pattern_2()
+	local color_count =
+	{
+		["white"]=0,
+		["blue"]=2,
+		["red"]=7,
+		["green"]=6,
+		["yellow"]=11,
+		["orange"]=17,
+		["black"]=29
+	}
+	return calc_pattern(color_count)
+end
+local function create_pattern_3()
+	local color_count =
+	{
+		["white"]=1,
+		["blue"]=23,
+		["red"]=6,
+		["green"]=3,
+		["yellow"]=6,
+		["orange"]=9,
+		["black"]=24
+	}
+	return calc_pattern(color_count)
+end
+
+
+local function init_light_patterns(max)
+	local patterns = {}
+	table.insert(patterns, create_pattern_1())
+	table.insert(patterns, create_pattern_2())
+	table.insert(patterns, create_pattern_3())
+	return patterns
+end
+
+local function debug_count_patterns(patterns)
+	local pattern_i = 0
+	for _,pattern in pairs(patterns) do
+		pattern_i = pattern_i + 1
+		local color_count =
+		{
+			["white"]=0,
+			["blue"]=0,
+			["red"]=0,
+			["green"]=0,
+			["yellow"]=0,
+			["orange"]=0,
+			["black"]=0
+		}
+		local function add_color(cr,c)
+			if cr == c then
+				color_count[c] = color_count[c] + 1
+			end
+		end
+		for _,color in pairs(pattern) do
+			add_color(color, "white")
+			add_color(color, "red")
+			add_color(color, "green")
+			add_color(color, "black")
+			add_color(color, "blue")
+			add_color(color, "yellow")
+			add_color(color, "orange")
+		end
+		print("Counted colors in pattern ", pattern_i, ". Result: ")
+		print("white:", color_count["white"])
+		print("blue:", color_count["blue"])
+		print("red:", color_count["red"])
+		print("green:", color_count["green"])
+		print("yellow:", color_count["yellow"])
+		print("orange:", color_count["orange"])
+		print("black:", color_count["black"])
+	end
+end
+
 function init(self)
+	self.patterns = init_light_patterns()
+	debug_count_patterns(self.patterns)
+	self.current_pattern = 1
+	--msg.post(".", "acquire_input_focus")
 end
 
 function final(self)
@@ -22,28 +144,28 @@ function fixed_update(self, dt)
 	-- Remove this function if not needed
 end
 
-
-local function select_new_color()
-	local colors = {"green","yellow","blue","red","white","black"}
-	return colors[math.random(1,6)]
+local function select_new_color(pattern)
+	return pattern[math.random(1,max_length)]
 end
 
 function on_message(self, message_id, message, sender)
-	if message_id  == hash("roll") then
-		sprite.play_flipbook("#sprite", select_new_color())
+	if message_id  == hash("set_xmas_light") then
+		local light_pattern = self.patterns[self.current_pattern]
+		local color = select_new_color(light_pattern)
+		sprite.play_flipbook("#sprite", color)
+		msg.post("calculator", "add_xmas_light", {light=self.current_pattern,add_xmas_light=color})
+	end
+	if message_id == hash("blink_light") then
+		
+	end
+	if message_id == hash("select_pattern") then
+		--print("selecting new pattern...", message.new_pattern)
+		self.current_pattern = message.new_pattern
 	end
 end
 
 function on_input(self, action_id, action)
-	-- Add input-handling code here. The game object this script is attached to
-	-- must have acquired input focus:
-	--
-	--    msg.post(".", "acquire_input_focus")
-	--
-	-- All mapped input bindings will be received. Mouse and touch input will
-	-- be received regardless of where on the screen it happened.
-	-- Learn more: https://defold.com/manuals/input/
-	-- Remove this function if not needed
+	
 end
 
 function on_reload(self)

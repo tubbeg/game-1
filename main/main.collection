@@ -8,7 +8,7 @@ instances {
   }
 }
 instances {
-  id: "light3"
+  id: "light1"
   prototype: "/light/light.go"
   position {
     x: 753.0
@@ -16,7 +16,7 @@ instances {
   }
 }
 instances {
-  id: "light1"
+  id: "light2"
   prototype: "/light/light.go"
   position {
     x: 849.0
@@ -24,7 +24,7 @@ instances {
   }
 }
 instances {
-  id: "light2"
+  id: "light3"
   prototype: "/light/light.go"
   position {
     x: 936.0
@@ -42,6 +42,10 @@ instances {
 instances {
   id: "roll"
   prototype: "/roll/roll.go"
+}
+instances {
+  id: "calculator"
+  prototype: "/calculator/calculator.go"
 }
 scale_along_z: 0
 embedded_instances {
