@@ -108,24 +108,95 @@ local function all_blue_bonus(score)
 	return score[1] == "blue" and score[2] == "blue" and score[3] == "white"
 end
 
-local function calc_score(score)
-	if all_black(score) then return 2 end
-	if all_black_bonus(score) then return 4 end
-	if orangeish_and_green(score) then return 10 end
-	if orangeish_and_green_bonus(score) then return 20 end
-	if is_orange_score(score) then return 20 end
-	if is_orange_score_bonus(score) then return 40 end
-	if all_yellow(score) then return 40 end
-	if all_yellow_bonus(score) then return 80 end
-	if all_green(score) then return 60 end
-	if all_green_bonus(score) then return 120 end
-	if all_red_or_blue(score) then return 200 end
-	if all_red_or_blue_bonus(score) then return 400 end
-	if all_red(score) then return 300 end
-	if all_red_bonus(score) then return 600 end
-	if all_blue(score) then return 1000 end
-	if all_blue_bonus(score) then return 5000 end
+
+local function calc_scores_with_map(score, score_map)
+	if all_black(score) then return score_map["black"] end
+	if all_black_bonus(score) then return score_map["black_bonus"] end
+	if orangeish_and_green(score) then return score_map["orangeish"] end
+	if orangeish_and_green_bonus(score) then return score_map["orangeish_bonus"] end
+	if is_orange_score(score) then return score_map["orange"] end
+	if is_orange_score_bonus(score) then return score_map["orange_bonus"] end
+	if all_yellow(score) then return score_map["yellow"] end
+	if all_yellow_bonus(score) then return score_map["yellow_bonus"] end
+	if all_green(score) then return score_map["green"] end
+	if all_green_bonus(score) then return score_map["green_bonus"] end
+	if all_red_or_blue(score) then return score_map["red_or_blue"] end
+	if all_red_or_blue_bonus(score) then return score_map["red_or_blue_bonus"] end
+	if all_red(score) then return score_map["red"] end
+	if all_red_bonus(score) then return score_map["red_bonus"] end
+	if all_blue(score) then return score_map["blue"] end
+	if all_blue_bonus(score) then return score_map["blue_bonus"] end
 	return 0
+end
+
+local score_map_1 =
+{	
+	["black"]=2,
+	["black_bonus"]=4,
+	["orangeish"]=10,
+	["orangeish_bonus"]=20,
+	["orange"]=20,
+	["orange_bonus"]=40,
+	["yellow"]=40,
+	["yellow_bonus"]=80,
+	["green"]=60,
+	["green_bonus"]=120,
+	["red_or_blue"]=0,
+	["red_or_blue_bonus"]=0,
+	["red"]=0,
+	["red_bonus"]=0,
+	["blue"]=0,
+	["blue_bonus"]=0,
+}
+
+local score_map_2 =
+{	
+	["black"]=2,
+	["black_bonus"]=4,
+	["orangeish"]=10,
+	["orangeish_bonus"]=20,
+	["orange"]=20,
+	["orange_bonus"]=40,
+	["yellow"]=40,
+	["yellow_bonus"]=80,
+	["green"]=60,
+	["green_bonus"]=120,
+	["red_or_blue"]=100,
+	["red_or_blue_bonus"]=200,
+	["red"]=150,
+	["red_bonus"]=300,
+	["blue"]=500,
+	["blue_bonus"]=2500,
+}
+
+local score_map_3 =
+{	
+	["black"]=2,
+	["black_bonus"]=4,
+	["orangeish"]=10,
+	["orangeish_bonus"]=20,
+	["orange"]=20,
+	["orange_bonus"]=40,
+	["yellow"]=40,
+	["yellow_bonus"]=80,
+	["green"]=60,
+	["green_bonus"]=120,
+	["red_or_blue"]=200,
+	["red_or_blue_bonus"]=400,
+	["red"]=300,
+	["red_bonus"]=600,
+	["blue"]=1000,
+	["blue_bonus"]=5000,
+}
+
+local function calc_score(score, watts)
+	if not watts then watts = 1 end
+	if watts == 1 then
+		return calc_scores_with_map(score, score_map_1)
+	elseif watts == 2 then
+		return calc_scores_with_map(score, score_map_1)
+	end
+	return calc_scores_with_map(score, score_map_3)
 end
 
 function update(self, dt)
