@@ -1,5 +1,6 @@
 function init(self)
 	msg.post(".", "acquire_input_focus")
+	self.enable_input = true
 end
 
 function final(self)
@@ -15,11 +16,14 @@ function update(self, dt)
 end
 
 function on_message(self, message_id, message, sender)
-	if message_id == hash("new_watt") then
+	if message_id == hash("new_watt") and self.enable_input then
 		local tn = gui.get_node("text1")
 		local current = message.current
 		local new_text = tostring(current)
 		gui.set_text(tn, new_text)
+	end
+	if message_id == hash("disable_input") then
+		self.enable_input = false
 	end
 end
 

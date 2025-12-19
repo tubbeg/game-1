@@ -26,9 +26,15 @@ end
 function on_message(self, message_id, message, sender)
 	if message_id == hash("updated_total_score") then
 		if message.total < self.target and message.current < 1 then
+			msg.post("match_result#mr", "lose")
+			msg.post("circuit_breaker", "disable_input")
+		elseif message.total >= self.target then
+			msg.post("match_result#mr", "win")
+			msg.post("circuit_breaker", "disable_input")
 		end
-		if message.total >= self.target then
-		end
+	end
+	if message_id == hash("new_target") then
+		self.target = message.target
 	end
 end
 

@@ -1,0 +1,121 @@
+script: "/match_result/mr.gui_script"
+fonts {
+  name: "rf"
+  font: "/assets/fonts/rf.font"
+}
+nodes {
+  position {
+    x: 607.0
+    y: 396.0
+  }
+  scale {
+    x: 4.62412
+    y: 3.863497
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "victory"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    y: 21.74196
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.188
+    y: 0.949
+    z: 0.941
+  }
+  type: TYPE_TEXT
+  text: "VICTORY!\n"
+  "\n"
+  "Select an upgrade"
+  font: "rf"
+  id: "text"
+  parent: "victory"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 607.0
+    y: 396.0
+  }
+  scale {
+    x: 4.62412
+    y: 3.863497
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "defeat"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    y: 32.871773
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.188
+    y: 0.949
+    z: 0.941
+  }
+  type: TYPE_TEXT
+  text: "DEFEAT"
+  font: "rf"
+  id: "text1"
+  parent: "defeat"
+  inherit_alpha: true
+}
+nodes {
+  scale {
+    x: 0.572387
+    y: 0.415364
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.333
+    y: 0.333
+    z: 0.333
+  }
+  type: TYPE_BOX
+  id: "replay"
+  parent: "defeat"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  scale {
+    x: 1.5
+    y: 1.5
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "PLAY AGAIN?"
+  font: "rf"
+  id: "text2"
+  parent: "replay"
+  inherit_alpha: true
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT
