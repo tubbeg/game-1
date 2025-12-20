@@ -258,6 +258,9 @@ function on_message(self, message_id, message, sender)
 			msg.post("circuit_breaker#cb", "new_watt",watts_msg)
 		end
 	end
+	if message_id == hash("die") then
+		go.delete(".", true)
+	end
 end
 
 function on_input(self, action_id, action)

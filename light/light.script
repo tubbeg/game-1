@@ -125,6 +125,9 @@ function on_message(self, message_id, message, sender)
 		--print("selecting new pattern...", message.new_pattern)
 		self.current_pattern = message.new_pattern
 	end
+	if message_id == hash("die") then
+		go.delete(".", true)
+	end
 end
 
 function on_input(self, action_id, action)

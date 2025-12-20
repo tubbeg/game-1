@@ -1,3 +1,7 @@
+components {
+  id: "bell"
+  component: "/bell/bell.script"
+}
 embedded_components {
   id: "sprite"
   type: "sprite"
