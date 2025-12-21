@@ -27,7 +27,7 @@ instances {
   id: "light3"
   prototype: "/light/light.go"
   position {
-    x: 936.0
+    x: 991.0
     y: 249.0
   }
 }
@@ -35,7 +35,7 @@ instances {
   id: "light1"
   prototype: "/light/light.go"
   position {
-    x: 753.0
+    x: 705.0
     y: 249.0
   }
 }

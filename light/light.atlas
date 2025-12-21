@@ -1,50 +1,167 @@
 animations {
   id: "red"
   images {
-    image: "/assets/images/christmas-light-dummy-red.png"
+    image: "/assets/images/xmas_light_red.png"
   }
   playback: PLAYBACK_LOOP_FORWARD
 }
 animations {
   id: "black"
   images {
-    image: "/assets/images/christmas-light-dummy-black.png"
+    image: "/assets/images/xmas_light_blank.png"
   }
   playback: PLAYBACK_LOOP_FORWARD
 }
 animations {
   id: "green"
   images {
-    image: "/assets/images/christmas-light-dummy-green.png"
+    image: "/assets/images/xmas_light_green.png"
   }
   playback: PLAYBACK_LOOP_FORWARD
 }
 animations {
   id: "blue"
   images {
-    image: "/assets/images/christmas-light-dummy-blue.png"
+    image: "/assets/images/xmas_light_blue.png"
   }
   playback: PLAYBACK_LOOP_FORWARD
 }
 animations {
   id: "white"
   images {
-    image: "/assets/images/christmas-light-dummy-white.png"
+    image: "/assets/images/xmas_light_white.png"
   }
   playback: PLAYBACK_LOOP_FORWARD
 }
 animations {
   id: "yellow"
   images {
-    image: "/assets/images/christmas-light-dummy-yellow.png"
+    image: "/assets/images/xmas_light_yellow.png"
   }
   playback: PLAYBACK_LOOP_FORWARD
 }
 animations {
   id: "orange"
   images {
-    image: "/assets/images/christmas-light-dummy-orange.png"
+    image: "/assets/images/xmas_light_orange.png"
   }
   playback: PLAYBACK_LOOP_FORWARD
+}
+animations {
+  id: "roll1"
+  images {
+    image: "/assets/images/xmas_light_blank.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink1.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink2.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink3.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink4.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink5.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink6.png"
+  }
+  playback: PLAYBACK_ONCE_PINGPONG
+  fps: 25
+}
+animations {
+  id: "roll2"
+  images {
+    image: "/assets/images/xmas_light_blank.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink1.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink2.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink3.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink4.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink5.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink6.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink2.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink3.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink4.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink5.png"
+  }
+  playback: PLAYBACK_ONCE_PINGPONG
+  fps: 25
+}
+animations {
+  id: "roll3"
+  images {
+    image: "/assets/images/xmas_light_blank.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink1.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink2.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink3.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink4.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink5.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink6.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink2.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink3.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink4.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink5.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink2.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink3.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink4.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink5.png"
+  }
+  images {
+    image: "/assets/images/xmas_light_blink6.png"
+  }
+  playback: PLAYBACK_ONCE_PINGPONG
+  fps: 25
 }
 extrude_borders: 2

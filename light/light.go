@@ -12,4 +12,8 @@ embedded_components {
   "  texture: \"/light/light.atlas\"\n"
   "}\n"
   ""
+  scale {
+    x: 3.0
+    y: 3.0
+  }
 }

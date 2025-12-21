@@ -1,4 +1,9 @@
 
+
+-- i would like to do more complicated sprites and animation
+-- but i will settle for the absolute minimum
+
+
 local max_length = 72
 local colors = {"green","yellow","blue","red","white","orange","black"}
 
@@ -113,13 +118,19 @@ end
 
 function on_message(self, message_id, message, sender)
 	if message_id  == hash("set_xmas_light") then
+		if self.current_pattern == 1 then
+			sprite.play_flipbook("#sprite", "roll1")
+		elseif self.current_pattern == 2 then
+			sprite.play_flipbook("#sprite", "roll2")
+		else
+			sprite.play_flipbook("#sprite", "roll3")
+		end
+	end
+	if message_id == hash("animation_done") then
 		local light_pattern = self.patterns[self.current_pattern]
 		local color = select_new_color(light_pattern)
 		sprite.play_flipbook("#sprite", color)
 		msg.post("calculator", "add_xmas_light", {light=self.current_pattern,add_xmas_light=color})
-	end
-	if message_id == hash("blink_light") then
-		
 	end
 	if message_id == hash("select_pattern") then
 		--print("selecting new pattern...", message.new_pattern)
