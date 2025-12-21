@@ -1,7 +1,27 @@
+
+
+local function bell_1 (score)
+	math.randomseed(socket.gettime()*10000)
+	local val = 10 + math.random(2,4)
+	print("score", val, score)
+	return 1 + math.ceil((val/10) * score)
+end
+
+local function bell_2 (score)
+	math.randomseed(socket.gettime()*10000)
+	local val = 10 + math.random(-1, 6)
+	return 1 + math.ceil((val/10) * score)
+end
+
+local function bell_3 (score)
+	math.randomseed(socket.gettime()*10000)
+	local val = 10 + math.random(-9, 9)
+	return 1 + math.ceil((val/10) * score)
+end
+
+
 function init(self)
-	-- Add initialization code here
-	-- Learn more: https://defold.com/manuals/script/
-	-- Remove this function if not needed
+	self.bell_type = 1
 end
 
 function final(self)
@@ -25,9 +45,30 @@ function fixed_update(self, dt)
 	-- Remove this function if not needed
 end
 
+
+
 function on_message(self, message_id, message, sender)
 	if message_id == hash("die") then
 		go.delete(".", true)
+	end
+	if message_id == hash("add_bonus_to_score") then
+		local fn = bell_1
+		if self.bell_type == 2 then fn = bell_2 end
+		if self.bell_type == 3 then fn = bell_3 end
+		local score_msg = {new_score=fn(message.new_score)}
+		msg.post("calculator","score_after_bonus",score_msg)
+	end
+	if message_id == hash("get_bell_descriptors") then
+		local bell_1_str = "x 1.2-1.4"
+		local bell_2_str = "x 0.9 - 1.6"
+		local bell_3_str = "x 0.1 - 1.9"
+		local bell_msg = {bell_1=bell_1_str, bell_2=bell_2_str, bell_3=bell_3_str}
+		msg.post("match_result#mr", "bell_descriptors", bell_msg)
+	end
+	if message_id == hash("change_level") then
+		-- this should not be done here
+		self.bell_type = message.bell_type
+		msg.post("calculator", "update_level", {level=message.level,watts=message.watts})
 	end
 end
 

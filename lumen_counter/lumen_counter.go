@@ -12,7 +12,7 @@ embedded_components {
   "color {\n"
   "  y: 0.0\n"
   "}\n"
-  "text: \"0 lumen\\n"
+  "text: \"LUMEN: 0\\n"
   "\"\n"
   "  \"\"\n"
   "font: \"/assets/fonts/rf.font\"\n"

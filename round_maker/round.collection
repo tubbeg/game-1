@@ -6,6 +6,10 @@ instances {
 instances {
   id: "calculator"
   prototype: "/calculator/calculator.go"
+  position {
+    x: 241.0
+    y: 395.0
+  }
 }
 instances {
   id: "light2"
@@ -46,6 +50,10 @@ instances {
 instances {
   id: "match_state"
   prototype: "/match_state/match_state.go"
+  position {
+    x: 398.0
+    y: 484.0
+  }
 }
 instances {
   id: "lumen_counter"

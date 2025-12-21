@@ -1,13 +1,34 @@
+
+--[[
+note to self in the future: this is not a good solution
+
+This file would be fine if it was completely functional without
+any state.
+
+Ideally the lumen_counter should keep track of the total_score.
+
+This file should not keep track of the level either.
+
+Right now the code is a bit of a mess, but there's no time to fix
+it because I have a deadline :)
+
+]]
+
 function init(self)
 	msg.post("light1", "select_pattern", {new_pattern=1})
 	msg.post("light2", "select_pattern", {new_pattern=2})
 	msg.post("light3", "select_pattern", {new_pattern=3})
+	self.level = 1
 	self.score = nil
 	self.total_score = 0
 	self.watts = {current=15, cache=0}
-	self.bells = {bell_1=1}
 	msg.post("circuit_breaker#cb", "new_watt",self.watts)
-	local match_msg = {total=self.total_score, current=self.watts.current}
+	local match_msg =
+	{
+		total=self.total_score,
+		current=self.watts.current,
+		level=self.level
+	}
 	msg.post("match_state","updated_total_score", match_msg)
 end
 
@@ -204,25 +225,7 @@ local function calc_score(score, watts)
 	return calc_scores_with_map(score, score_map_3)
 end
 
-local function calc_bell(bells)
-	local bonus = 0
-	for _,bell in pairs(bells) do
-		bonus = bonus + bell
-	end
-	return bonus
-end
-
 function update(self, dt)
-	if scoring_has_started(self.score) then
-		local cache = self.watts.cache
-		local new_score = calc_score(self.score, cache) + calc_bell(self.bells)
-		self.total_score = self.total_score + new_score
-		self.score = nil
-		self.watts.cache = 0
-		msg.post("lumen_counter","update_score", {new_score=self.total_score})
-		local match_msg = {total=self.total_score, current=self.watts.current}
-		msg.post("match_state","updated_total_score", match_msg)
-	end
 end
 
 function fixed_update(self, dt)
@@ -249,6 +252,12 @@ function on_message(self, message_id, message, sender)
 			self.score = {}
 		end
 		self.score[message.light] = message.add_xmas_light
+		if scoring_has_started(self.score) then
+			local new_score = calc_score(self.score, self.watts.cache)
+			self.score = nil
+			self.watts.cache = 0
+			msg.post("bell", "add_bonus_to_score", {new_score=new_score, level=self.level})
+		end
 	end
 	if message_id == hash("cache_watts") then
 		if self.watts.current >= 1 and self.watts.cache < 3 then
@@ -258,25 +267,28 @@ function on_message(self, message_id, message, sender)
 			msg.post("circuit_breaker#cb", "new_watt",watts_msg)
 		end
 	end
+	if message_id == hash("score_after_bonus") then
+		self.total_score = self.total_score + message.new_score
+		msg.post("lumen_counter","update_score", {new_score=self.total_score})
+		local match_msg =
+		{
+			total=self.total_score,
+			current=self.watts.current,
+			level=self.level
+		}
+		msg.post("match_state","updated_total_score", match_msg)
+	end
 	if message_id == hash("die") then
 		go.delete(".", true)
 	end
-end
-
-function on_input(self, action_id, action)
-	-- Add input-handling code here. The game object this script is attached to
-	-- must have acquired input focus:
-	--
-	--    msg.post(".", "acquire_input_focus")
-	--
-	-- All mapped input bindings will be received. Mouse and touch input will
-	-- be received regardless of where on the screen it happened.
-	-- Learn more: https://defold.com/manuals/input/
-	-- Remove this function if not needed
-end
-
-function on_reload(self)
-	-- Add reload-handling code here
-	-- Learn more: https://defold.com/manuals/hot-reload/
-	-- Remove this function if not needed
+	if message_id == hash("update_level") then
+		self.level = message.level
+		self.watts.current = message.watts
+		msg.post("circuit_breaker#cb", "new_watt",self.watts)
+		msg.post("match_state", "update_level", {level=self.level})
+	end
+	if message_id == hash("get_next_level_watts") then
+		local watts_msg = {watts=self.total_score + self.watts.current}
+		msg.post("match_result#mr", "next_level_watts", watts_msg)
+	end
 end

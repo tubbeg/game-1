@@ -1,5 +1,6 @@
 function init(self)
-	self.target = 20
+	self.target = 18
+	label.set_text("#label", "TARGET: " .. tostring(self.target))
 end
 
 function final(self)
@@ -29,12 +30,14 @@ function on_message(self, message_id, message, sender)
 			msg.post("match_result#mr", "lose")
 			msg.post("circuit_breaker", "disable_input")
 		elseif message.total >= self.target then
-			msg.post("match_result#mr", "win")
+			msg.post("match_result#mr", "win", {level=message.level,total=message.total, current=message.current})
 			msg.post("circuit_breaker", "disable_input")
 		end
 	end
-	if message_id == hash("new_target") then
-		self.target = message.target
+	if message_id == hash("update_level") then
+		print("next level match result", message.level)
+		self.target = (message.level * 20) + 15
+		label.set_text("#label", "TARGET: " .. tostring(self.target))
 	end
 	if message_id == hash("die") then
 		go.delete(".", true)

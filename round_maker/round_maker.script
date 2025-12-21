@@ -1,6 +1,5 @@
 function init(self)
 	self.active_round_ids = nil
-	self.active_level = nil
 end
 
 function final(self)
@@ -37,7 +36,15 @@ function on_message(self, message_id, message, sender)
 			self.active_round_ids = nil
 		end
 		self.active_round_ids = collectionfactory.create("#round_factory")
-		self.active_level = message.level
+		if not message.level then message.level = 1 end
+		if message.level > 1 then
+			-- there are so many better ways to do this honestly
+			-- i want to rewrite the entire code base but it just isn't
+			-- feasible with this deadline
+			local bell_id =  self.active_round_ids[hash("/bell")]
+			local bell_msg = {watts=message.watts,bell_type=message.bell_type,level=message.level}
+			msg.post(bell_id, "change_level", bell_msg)
+		end
 	end
 end
 

@@ -3,6 +3,10 @@ fonts {
   name: "rf"
   font: "/assets/fonts/rf.font"
 }
+textures {
+  name: "bell"
+  texture: "/bell/bell.atlas"
+}
 nodes {
   position {
     x: 607.0
@@ -41,6 +45,141 @@ nodes {
   font: "rf"
   id: "text"
   parent: "victory"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: -61.200832
+    y: -15.788805
+  }
+  scale {
+    x: 0.168321
+    y: 0.270638
+  }
+  color {
+    x: 0.0
+    y: 0.949
+    z: 0.945
+  }
+  type: TYPE_BOX
+  texture: "bell/christmas-bell-dummy"
+  id: "medium_risk"
+  parent: "victory"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    y: -79.37957
+  }
+  scale {
+    x: 3.0
+    y: 3.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "N/A"
+  font: "rf"
+  id: "medium_text"
+  parent: "medium_risk"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: -4.325148
+    y: -15.788805
+  }
+  scale {
+    x: 0.168321
+    y: 0.270638
+  }
+  color {
+    x: 0.0
+    y: 0.949
+    z: 0.945
+  }
+  type: TYPE_BOX
+  texture: "bell/christmas-bell-dummy"
+  id: "low_risk"
+  parent: "victory"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    y: -79.37957
+  }
+  scale {
+    x: 3.0
+    y: 3.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "N/A"
+  font: "rf"
+  id: "low_text"
+  parent: "low_risk"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 49.306675
+    y: -15.788805
+  }
+  scale {
+    x: 0.168321
+    y: 0.270638
+  }
+  color {
+    x: 0.0
+    y: 0.949
+    z: 0.945
+  }
+  type: TYPE_BOX
+  texture: "bell/christmas-bell-dummy"
+  id: "high_risk"
+  parent: "victory"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    y: -79.37957
+  }
+  scale {
+    x: 3.0
+    y: 3.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "N/A"
+  font: "rf"
+  id: "high_text"
+  parent: "high_risk"
   inherit_alpha: true
 }
 nodes {

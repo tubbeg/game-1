@@ -9,7 +9,7 @@ function final(self)
 end
 
 function update(self, dt)
-	label.set_text("#label", tostring(self.score) .. " LUMEN")
+	label.set_text("#label", "LUMEN: " .. tostring(self.score))
 end
 
 function fixed_update(self, dt)
