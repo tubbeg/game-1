@@ -6,7 +6,7 @@ function init(self)
 	self.timer = nil
 	self.has_climbed = false
 	self.climb_constant = 1
-	timer.delay(0.8, false, function () sound.play("#spawn_sound") end)
+	timer.delay(0.2, false, function () sound.play("#spawn_sound") end)
 end
 
 function final(self)
@@ -69,7 +69,7 @@ function on_message(self, message_id, message, sender)
 		label.set_text("#label", tostring(self.score))
 		local pos = go.get_position()
 		self.target_pos = vmath.vector3(pos.x, pos.y + 150, 0)
-		go.animate(".", "position", go.PLAYBACK_ONCE_FORWARD, self.target_pos, go.EASING_INOUTSINE, 2)
+		go.animate(".", "position", go.PLAYBACK_ONCE_FORWARD, self.target_pos, go.EASING_INOUTSINE, 1)
 	end
 	if message_id == hash("new_score") then
 		self.score = message.new_score

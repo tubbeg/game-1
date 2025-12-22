@@ -16,7 +16,7 @@ animations {
   images {
     image: "/assets/images/xmas_bell1.png"
   }
-  fps: 2
+  fps: 3
 }
 animations {
   id: "bell_evil_idle"
@@ -36,7 +36,7 @@ animations {
   images {
     image: "/assets/images/xmas_bell_evil1.png"
   }
-  fps: 2
+  fps: 3
 }
 animations {
   id: "bell_long_idle"
@@ -56,6 +56,6 @@ animations {
   images {
     image: "/assets/images/xmas_bell_longl1.png"
   }
-  fps: 2
+  fps: 3
 }
 extrude_borders: 2

@@ -34,6 +34,14 @@ embedded_instances {
   "    y: 4.0\n"
   "  }\n"
   "}\n"
+  "embedded_components {\n"
+  "  id: \"sound\"\n"
+  "  type: \"sound\"\n"
+  "  data: \"sound: \\\"/assets/sound_effects/xmas_music.ogg\\\"\\n"
+  "looping: 1\\n"
+  "gain: 0.5\\n"
+  "\"\n"
+  "}\n"
   ""
   position {
     x: 640.0
