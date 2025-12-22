@@ -2,6 +2,8 @@ function init(self)
 	self.target_pos = nil
 	self.reached_target = false
 	self.calc_id = nil
+	self.timer = nil
+	self.has_climbed = false
 end
 
 function final(self)
@@ -16,17 +18,27 @@ local function is_target_pos(target_pos)
 	return p.x == target_pos.x and p.y == target_pos.y
 end
 
-function update(self, dt)
-	if is_target_pos(self.target_pos) and not self.reached_target then
-		self.reached_target = true
-		msg.post("/round_maker", "get_bell_id")
-	end
-end
 
 local function final_msg(id, message)
 	msg.post(id,"score_after_bonus",message)
 	go.delete(".", true)
 end
+
+function update(self, dt)
+	if is_target_pos(self.target_pos) and not self.reached_target then
+		self.reached_target = true
+		msg.post("/round_maker", "get_bell_id")
+	end
+	if self.climb_score and not self.has_climbed then
+		if self.climb_score >= self.score then
+			print("final")
+			self.has_climbed = true
+			local fn = function () final_msg(self.calc_id,{new_score=self.score}) end
+			timer.delay(0.3, false, fn)
+		end
+	end
+end
+
 
 function fixed_update(self, dt)
 	-- This function is called if 'Fixed Update Frequency' is enabled in the Engine section of game.project
@@ -35,6 +47,11 @@ function fixed_update(self, dt)
 	-- Add update code here
 	-- Learn more: https://defold.com/manuals/script/
 	-- Remove this function if not needed
+end
+
+local function climb_score (self)
+	self.climb_score = self.climb_score + 1
+	label.set_text("#label", tostring(self.climb_score))
 end
 
 function on_message(self, message_id, message, sender)
@@ -47,15 +64,17 @@ function on_message(self, message_id, message, sender)
 	end
 	if message_id == hash("new_score") then
 		self.score = message.new_score
-		label.set_text("#label", tostring(self.score))
+		self.start_climb_from = message.old_score
+		--label.set_text("#label", tostring(self.score))
 		msg.post("/round_maker", "get_calculator_id")
 	end
 	if message_id == hash("bell_id") then
 		msg.post(message.bell_id, "give_flying_bonus")
 	end
 	if message_id == hash("calculator_id") then
-		local fn = function () final_msg(message.calculator_id,{new_score=self.score}) end
-		timer.delay(0.6, false, fn)
+		self.calc_id = message.calculator_id
+		self.climb_score = self.start_climb_from
+		self.timer = timer.delay(.01, true, function () climb_score(self) end)
 	end
 end
 

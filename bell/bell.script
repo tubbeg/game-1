@@ -54,10 +54,11 @@ function on_message(self, message_id, message, sender)
 		go.delete(".", true)
 	end
 	if message_id == hash("animation_done") then
+		self.old_score = self.next_score
 		local fn = bell_1
 		if self.bell_type == 2 then fn = bell_2 end
 		if self.bell_type == 3 then fn = bell_3 end
-		local score_msg = {new_score=fn(self.next_score)}
+		local score_msg = {new_score=fn(self.next_score),old_score=self.old_score}
 		msg.post(self.score_id, "new_score", score_msg)
 		self.score_id = nil
 	end

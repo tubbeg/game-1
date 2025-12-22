@@ -3,6 +3,8 @@ function init(self)
 	local tn = gui.get_node("text1")
 	local new_text = tostring(self.score) .. " lm"
 	gui.set_text(tn, new_text)
+	self.timer = nil
+	self.kill_timer = false
 end
 
 function final(self)
@@ -12,17 +14,29 @@ function final(self)
 end
 
 function update(self, dt)
-	-- Add update code here
-	-- Learn more: https://defold.com/manuals/script/
-	-- Remove this function if not needed
+	if self.kill_timer then
+		local stopped = timer.cancel(self.timer)
+		print("killing timer", stopped)
+		self.kill_timer = false
+	end
+end
+
+local function climb_score(self)
+	if self.climb_score >= self.score then
+		self.kill_timer = true
+		return
+	end
+	self.climb_score = self.climb_score + 1
+	local tn = gui.get_node("text1")
+	local new_text = tostring(self.climb_score) .. " lm"
+	gui.set_text(tn, new_text)
 end
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("update_score") then
+		self.climb_score = message.old_score
 		self.score = message.new_score
-		local tn = gui.get_node("text1")
-		local new_text = tostring(self.score) .. " lm"
-		gui.set_text(tn, new_text)
+		self.timer = timer.delay(0.01, true, function() climb_score(self) end)
 	end
 end
 

@@ -152,7 +152,7 @@ local function calc_scores_with_map(score, score_map)
 	if all_red_bonus(score) then return score_map["red_bonus"] end
 	if all_blue(score) then return score_map["blue"] end
 	if all_blue_bonus(score) then return score_map["blue_bonus"] end
-	return 0
+	return 500
 end
 
 local score_map_1 =
@@ -268,8 +268,9 @@ function on_message(self, message_id, message, sender)
 		end
 	end
 	if message_id == hash("score_after_bonus") then
+		local old_score = self.total_score
 		self.total_score = self.total_score + message.new_score
-		msg.post("lumen_counter","update_score", {new_score=self.total_score})
+		msg.post("lumen_counter","update_score", {new_score=self.total_score,old_score=old_score})
 		local match_msg =
 		{
 			total=self.total_score,
