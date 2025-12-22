@@ -44,3 +44,18 @@ embedded_components {
     y: 4.0
   }
 }
+embedded_components {
+  id: "wire_sound"
+  type: "sound"
+  data: "sound: \"/assets/sound_effects/wire.wav\"\n"
+  "gain: 0.1\n"
+  "speed: 3.0\n"
+  ""
+}
+embedded_components {
+  id: "flip_sound"
+  type: "sound"
+  data: "sound: \"/assets/sound_effects/flip.wav\"\n"
+  "gain: 0.1\n"
+  ""
+}

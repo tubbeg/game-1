@@ -127,6 +127,7 @@ function on_message(self, message_id, message, sender)
 		end
 	end
 	if message_id == hash("animation_done") then
+		sound.play("#sound")
 		local light_pattern = self.patterns[self.current_pattern]
 		local color = select_new_color(light_pattern)
 		sprite.play_flipbook("#sprite", color)

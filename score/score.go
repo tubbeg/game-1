@@ -19,3 +19,17 @@ embedded_components {
   "material: \"/builtins/fonts/label-df.material\"\n"
   ""
 }
+embedded_components {
+  id: "sound"
+  type: "sound"
+  data: "sound: \"/assets/sound_effects/counter.wav\"\n"
+  "gain: 0.1\n"
+  ""
+}
+embedded_components {
+  id: "spawn_sound"
+  type: "sound"
+  data: "sound: \"/assets/sound_effects/spawn.wav\"\n"
+  "gain: 0.1\n"
+  ""
+}

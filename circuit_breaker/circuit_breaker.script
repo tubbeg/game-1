@@ -68,8 +68,10 @@ function on_input(self, action_id, action)
 		local go_pos = go.get_position()
 		if press_on_flip_switch(action, go_pos) then
 			sprite.play_flipbook("#flip_switch", "activate_switch")
+			sound.play("#flip_sound")
 		elseif press_on_wire(action,go_pos) then
 			msg.post("calculator", "cache_watts")
+			sound.play("#wire_sound")
 			sprite.play_flipbook("#wire", "wire_press")
 		end
 	end

@@ -13,6 +13,7 @@ end
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("win") then
+		sound.play("match_result#victory_sound")
 		local vn = gui.get_node("victory")
 		gui.set_enabled(vn, true)
 		self.next_level = message.level + 1
@@ -20,6 +21,7 @@ function on_message(self, message_id, message, sender)
 		msg.post(".", "acquire_input_focus")
 	end
 	if message_id == hash("lose") then
+		sound.play("match_result#defeat_sound")
 		local dn = gui.get_node("defeat")
 		gui.set_enabled(dn, true)
 		msg.post(".", "acquire_input_focus")

@@ -152,7 +152,7 @@ local function calc_scores_with_map(score, score_map)
 	if all_red_bonus(score) then return score_map["red_bonus"] end
 	if all_blue(score) then return score_map["blue"] end
 	if all_blue_bonus(score) then return score_map["blue_bonus"] end
-	return 500
+	return 0
 end
 
 local score_map_1 =

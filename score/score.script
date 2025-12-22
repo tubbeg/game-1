@@ -1,9 +1,12 @@
+
 function init(self)
 	self.target_pos = nil
 	self.reached_target = false
 	self.calc_id = nil
 	self.timer = nil
 	self.has_climbed = false
+	self.climb_constant = 1
+	timer.delay(0.8, false, function () sound.play("#spawn_sound") end)
 end
 
 function final(self)
@@ -31,10 +34,9 @@ function update(self, dt)
 	end
 	if self.climb_score and not self.has_climbed then
 		if self.climb_score >= self.score then
-			print("final")
 			self.has_climbed = true
 			local fn = function () final_msg(self.calc_id,{new_score=self.score}) end
-			timer.delay(0.3, false, fn)
+			timer.delay(0.5, false, fn)
 		end
 	end
 end
@@ -50,8 +52,15 @@ function fixed_update(self, dt)
 end
 
 local function climb_score (self)
-	self.climb_score = self.climb_score + 1
+	self.climb_score = self.climb_score + self.climb_constant
+	if self.climb_score > 100 then self.climb_constant = 3 end
+	if self.climb_score > 150 then self.climb_constant = 5 end
+	if self.climb_score > 300 then self.climb_constant = 10 end
+	if self.climb_score > self.score then self.climb_score = self.score  end
 	label.set_text("#label", tostring(self.climb_score))
+	if self.climb_score < self.score then
+		sound.play("#sound")
+	end
 end
 
 function on_message(self, message_id, message, sender)
@@ -74,7 +83,7 @@ function on_message(self, message_id, message, sender)
 	if message_id == hash("calculator_id") then
 		self.calc_id = message.calculator_id
 		self.climb_score = self.start_climb_from
-		self.timer = timer.delay(.01, true, function () climb_score(self) end)
+		self.timer = timer.delay(.1, true, function () climb_score(self) end)
 	end
 end
 

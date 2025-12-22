@@ -1,5 +1,5 @@
 function init(self)
-	self.target = 1
+	self.target = 18
 	msg.post("#target_counter", "new_target", {target=self.target})
 	--label.set_text("#label", "TARGET: " .. tostring(self.target))
 end

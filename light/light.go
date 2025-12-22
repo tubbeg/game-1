@@ -17,3 +17,10 @@ embedded_components {
     y: 4.0
   }
 }
+embedded_components {
+  id: "sound"
+  type: "sound"
+  data: "sound: \"/assets/sound_effects/xmas_light.wav\"\n"
+  "gain: 0.05\n"
+  ""
+}

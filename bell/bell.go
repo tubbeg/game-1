@@ -23,3 +23,10 @@ embedded_components {
   data: "prototype: \"/score/score.go\"\n"
   ""
 }
+embedded_components {
+  id: "sound"
+  type: "sound"
+  data: "sound: \"/assets/sound_effects/bell.wav\"\n"
+  "gain: 0.5\n"
+  ""
+}

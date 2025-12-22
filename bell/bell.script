@@ -68,6 +68,7 @@ function on_message(self, message_id, message, sender)
 		msg.post(self.score_id,"move", {score=self.next_score})
 	end
 	if message_id == hash("give_flying_bonus") then
+		sound.play("#sound")
 		if self.bell_type == 1 then
 			sprite.play_flipbook("#sprite", "bell_normal_ring")
 		elseif self.bell_type == 2 then
