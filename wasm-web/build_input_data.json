@@ -1,0 +1,13 @@
+{
+  "project_git" : {
+    "sha1" : "9223236a56752f863623e38300b4f3641213f896",
+    "origin" : "git@github.com:tubbeg/game-1.git",
+    "branch" : "master"
+  },
+  "bob_arguments" : {
+    "sha1" : "cddb6eb43c32e4930257fcbbb30f19cf28deb081",
+    "version" : "1.11.2",
+    "timestamp" : "2025-11-05 10:28:40"
+  },
+  "defold_sdk" : "cddb6eb43c32e4930257fcbbb30f19cf28deb081"
+}
