@@ -23,6 +23,10 @@ function on_message(self, message_id, message, sender)
 		local new_text = tostring(current) .. " lm"
 		gui.set_text(tn, new_text)
 	end
+	if message_id == hash("begone") then
+		local lmn = gui.get_node("lumen")
+		gui.delete_node(lmn)
+	end
 end
 
 function on_input(self, action_id, action)

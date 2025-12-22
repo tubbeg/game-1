@@ -4,7 +4,7 @@ function init(self)
 	local new_text = tostring(self.score) .. " lm"
 	gui.set_text(tn, new_text)
 	self.timer = nil
-	self.kill_timer = false
+	self.defeat = false
 end
 
 function final(self)
@@ -21,19 +21,29 @@ function on_message(self, message_id, message, sender)
 		self.climb_score = message.old_score
 		self.score = message.new_score
 		local function fn ()
+			if self.defeat then
+				if self.timer then
+					timer.cancel(self.timer)
+					self.timer = nil
+				end
+				return
+			end
 			self.climb_score = self.climb_score + 1
 			local tn = gui.get_node("text1")
 			local new_text = tostring(self.climb_score) .. " lm"
 			gui.set_text(tn, new_text)
 			if self.climb_score >= self.score then
 				local stopped = timer.cancel(self.timer)
-				print("killing timer in callback", stopped)
-				self.kill_timer = false
 				self.timer = nil
 			end
 		end
 		print("received updated score ")
 		self.timer = timer.delay(0.01, true, fn)
+	end
+	if message_id == hash("begone") then
+		local lmn = gui.get_node("lumen")
+		gui.delete_node(lmn)
+		self.defeat = true
 	end
 end
 

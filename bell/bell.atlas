@@ -18,4 +18,44 @@ animations {
   }
   fps: 2
 }
+animations {
+  id: "bell_evil_idle"
+  images {
+    image: "/assets/images/xmas_bell_evil1.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+}
+animations {
+  id: "bell_evil_ring"
+  images {
+    image: "/assets/images/xmas_bell_evil2.png"
+  }
+  images {
+    image: "/assets/images/xmas_bell_evil3.png"
+  }
+  images {
+    image: "/assets/images/xmas_bell_evil1.png"
+  }
+  fps: 2
+}
+animations {
+  id: "bell_long_idle"
+  images {
+    image: "/assets/images/xmas_bell_longl1.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+}
+animations {
+  id: "bell_long_ring"
+  images {
+    image: "/assets/images/xmas_bell_longl2.png"
+  }
+  images {
+    image: "/assets/images/xmas_bell_longl3.png"
+  }
+  images {
+    image: "/assets/images/xmas_bell_longl1.png"
+  }
+  fps: 2
+}
 extrude_borders: 2

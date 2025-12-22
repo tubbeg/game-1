@@ -21,7 +21,7 @@ function init(self)
 	self.level = 1
 	self.score = nil
 	self.total_score = 0
-	self.watts = {current=150000, cache=0}
+	self.watts = {current=15, cache=0}
 	msg.post("circuit_breaker#cb", "new_watt",self.watts)
 	local match_msg =
 	{

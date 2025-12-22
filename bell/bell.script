@@ -68,18 +68,24 @@ function on_message(self, message_id, message, sender)
 		msg.post(self.score_id,"move", {score=self.next_score})
 	end
 	if message_id == hash("give_flying_bonus") then
-		sprite.play_flipbook("#sprite", "bell_normal_ring")
-	end
-	if message_id == hash("get_bell_descriptors") then
-		local bell_1_str = "x 1.2-1.4"
-		local bell_2_str = "x 0.9 - 1.6"
-		local bell_3_str = "x 0.1 - 1.9"
-		local bell_msg = {bell_1=bell_1_str, bell_2=bell_2_str, bell_3=bell_3_str}
-		msg.post("match_result#mr", "bell_descriptors", bell_msg)
+		if self.bell_type == 1 then
+			sprite.play_flipbook("#sprite", "bell_normal_ring")
+		elseif self.bell_type == 2 then
+			sprite.play_flipbook("#sprite", "bell_long_ring")
+		else
+			sprite.play_flipbook("#sprite", "bell_evil_ring")
+		end
 	end
 	if message_id == hash("change_level") then
 		-- this should not be done here
 		self.bell_type = message.bell_type
+		if self.bell_type == 1 then
+			sprite.play_flipbook("#sprite", "bell_normal_idle")
+		elseif self.bell_type == 2 then
+			sprite.play_flipbook("#sprite", "bell_long_idle")
+		else
+			sprite.play_flipbook("#sprite", "bell_evil_idle")
+		end
 		msg.post("calculator", "update_level", {level=message.level,watts=message.watts})
 	end
 end

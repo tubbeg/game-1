@@ -17,23 +17,11 @@ function on_message(self, message_id, message, sender)
 		gui.set_enabled(vn, true)
 		self.next_level = message.level + 1
 		self.next_watts = message.current + message.total
-		msg.post("bell","get_bell_descriptors",{level=self.next_level})
+		msg.post(".", "acquire_input_focus")
 	end
 	if message_id == hash("lose") then
 		local dn = gui.get_node("defeat")
 		gui.set_enabled(dn, true)
-		msg.post(".", "acquire_input_focus")
-	end
-	if message_id == hash("bell_descriptors") then
-		local lrn = gui.get_node("low_text")
-		local lrnt = tostring(message.bell_1)
-		gui.set_text(lrn, lrnt)
-		local mrn = gui.get_node("medium_text")
-		local mrnt = tostring(message.bell_2)
-		gui.set_text(mrn, mrnt)
-		local hrn = gui.get_node("high_text")
-		local hrnt = tostring(message.bell_3)
-		gui.set_text(hrn, hrnt)
 		msg.post(".", "acquire_input_focus")
 	end
 	if message_id == hash("next_level_watts") then

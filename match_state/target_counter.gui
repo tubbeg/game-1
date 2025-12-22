@@ -11,10 +11,12 @@ nodes {
   position {
     x: 508.0
     y: 357.0
+    z: -1.0
   }
   scale {
     x: 2.0
     y: 2.0
+    z: 2.0
   }
   type: TYPE_BOX
   texture: "cb/xmas_wall"
