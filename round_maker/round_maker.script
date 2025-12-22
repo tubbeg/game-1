@@ -46,6 +46,18 @@ function on_message(self, message_id, message, sender)
 			msg.post(bell_id, "change_level", bell_msg)
 		end
 	end
+	if message_id == hash("get_calculator_id") then
+		if self.active_round_ids then
+			local id =  self.active_round_ids[hash("/calculator")]
+			msg.post(sender, "calculator_id", {calculator_id=id})
+		end
+	end
+	if message_id == hash("get_bell_id") then
+		if self.active_round_ids then
+			local bell_id =  self.active_round_ids[hash("/bell")]
+			msg.post(sender, "bell_id", {bell_id=bell_id})
+		end
+	end
 end
 
 function on_input(self, action_id, action)

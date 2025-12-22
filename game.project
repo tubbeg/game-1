@@ -9,8 +9,8 @@ game_binding = /input/game.input_bindingc
 use_accelerometer = 0
 
 [display]
-width = 1000
-height = 750
+width = 640
+height = 576
 high_dpi = 1
 
 [script]

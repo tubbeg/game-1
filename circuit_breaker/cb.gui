@@ -3,78 +3,40 @@ fonts {
   name: "rf"
   font: "/assets/fonts/rf.font"
 }
-nodes {
-  position {
-    x: 413.0
-    y: 183.0
-  }
-  size {
-    x: 200.0
-    y: 100.0
-  }
-  color {
-    x: 0.0
-    y: 0.0
-    z: 0.0
-  }
-  type: TYPE_BOX
-  id: "switch"
-  inherit_alpha: true
-  size_mode: SIZE_MODE_AUTO
-}
-nodes {
-  scale {
-    x: 3.0
-    y: 3.0
-    z: 3.0
-  }
-  size {
-    x: 200.0
-    y: 100.0
-  }
-  color {
-    z: 0.161
-  }
-  type: TYPE_TEXT
-  text: "roll"
-  font: "rf"
-  id: "text"
-  parent: "switch"
-  inherit_alpha: true
-  outline_alpha: 0.0
+textures {
+  name: "cb"
+  texture: "/circuit_breaker/cb.atlas"
 }
 nodes {
   position {
-    x: 214.0
-    y: 186.0
+    x: 508.0
+    y: 479.0
   }
   scale {
-    x: 0.643164
-    y: 1.387716
-  }
-  size {
-    x: 200.0
-    y: 100.0
-  }
-  color {
-    x: 0.071
-    y: 0.204
-    z: 0.337
+    x: 2.0
+    y: 2.0
   }
   type: TYPE_BOX
+  texture: "cb/xmas_wall"
   id: "wire"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
 nodes {
+  position {
+    x: 4.645363
+  }
   scale {
-    x: 3.0
-    y: 3.0
     z: 3.0
   }
   size {
     x: 200.0
     y: 100.0
+  }
+  color {
+    x: 0.22
+    y: 0.169
+    z: 0.149
   }
   type: TYPE_TEXT
   text: "10/10"

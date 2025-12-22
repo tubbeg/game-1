@@ -1,5 +1,4 @@
 function init(self)
-	self.score = 0
 end
 
 function final(self)
@@ -9,7 +8,7 @@ function final(self)
 end
 
 function update(self, dt)
-	label.set_text("#label", "LUMEN: " .. tostring(self.score))
+	--label.set_text("#label", "LUMEN: " .. tostring(self.score))
 end
 
 function fixed_update(self, dt)
@@ -23,7 +22,7 @@ end
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("update_score") then
-		self.score = message.new_score
+		msg.post("#lm_counter", "update_score", {new_score=message.new_score})	
 	end
 	if message_id == hash("die") then
 		go.delete(".", true)

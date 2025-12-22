@@ -2,6 +2,10 @@ name: "round"
 instances {
   id: "circuit_breaker"
   prototype: "/circuit_breaker/circuit_breaker.go"
+  position {
+    x: 298.0
+    y: 112.0
+  }
 }
 instances {
   id: "calculator"
@@ -15,8 +19,8 @@ instances {
   id: "light2"
   prototype: "/light/light.go"
   position {
-    x: 849.0
-    y: 249.0
+    x: 501.0
+    y: 164.0
   }
 }
 instances {
@@ -27,24 +31,24 @@ instances {
   id: "light3"
   prototype: "/light/light.go"
   position {
-    x: 991.0
-    y: 249.0
+    x: 569.0
+    y: 152.0
   }
 }
 instances {
   id: "light1"
   prototype: "/light/light.go"
   position {
-    x: 705.0
-    y: 249.0
+    x: 428.0
+    y: 172.0
   }
 }
 instances {
   id: "bell"
   prototype: "/bell/bell.go"
   position {
-    x: 835.0
-    y: 379.0
+    x: 192.0
+    y: 191.0
   }
 }
 instances {

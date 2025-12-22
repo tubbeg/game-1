@@ -13,7 +13,7 @@ embedded_components {
   "}\n"
   ""
   scale {
-    x: 3.0
-    y: 3.0
+    x: 4.0
+    y: 4.0
   }
 }

@@ -62,7 +62,7 @@ nodes {
     z: 0.945
   }
   type: TYPE_BOX
-  texture: "bell/christmas-bell-dummy"
+  texture: "bell/bell_normal_idle"
   id: "medium_risk"
   parent: "victory"
   inherit_alpha: true
@@ -107,7 +107,7 @@ nodes {
     z: 0.945
   }
   type: TYPE_BOX
-  texture: "bell/christmas-bell-dummy"
+  texture: "bell/bell_normal_idle"
   id: "low_risk"
   parent: "victory"
   inherit_alpha: true
@@ -152,7 +152,7 @@ nodes {
     z: 0.945
   }
   type: TYPE_BOX
-  texture: "bell/christmas-bell-dummy"
+  texture: "bell/bell_normal_idle"
   id: "high_risk"
   parent: "victory"
   inherit_alpha: true

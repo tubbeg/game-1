@@ -1,6 +1,7 @@
 function init(self)
 	self.target = 18
-	label.set_text("#label", "TARGET: " .. tostring(self.target))
+	msg.post("#target_counter", "new_target", {target=self.target})
+	--label.set_text("#label", "TARGET: " .. tostring(self.target))
 end
 
 function final(self)
@@ -37,7 +38,8 @@ function on_message(self, message_id, message, sender)
 	if message_id == hash("update_level") then
 		print("next level match result", message.level)
 		self.target = (message.level * 20) + 15
-		label.set_text("#label", "TARGET: " .. tostring(self.target))
+		msg.post("#target_counter", "new_target", {target=self.target})
+		--label.set_text("#label", "TARGET: " .. tostring(self.target))
 	end
 	if message_id == hash("die") then
 		go.delete(".", true)

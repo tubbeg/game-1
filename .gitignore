@@ -9,5 +9,9 @@ Thumbs.db
 .project
 .cproject
 builtins
-assets/
 calculations/
+fonts/
+app_icons/
+sound_effects
+Screenshot*
+

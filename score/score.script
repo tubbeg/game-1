@@ -1,0 +1,66 @@
+function init(self)
+	self.target_pos = nil
+	self.reached_target = false
+	self.calc_id = nil
+end
+
+function final(self)
+	-- Add finalization code here
+	-- Learn more: https://defold.com/manuals/script/
+	-- Remove this function if not needed
+end
+
+local function is_target_pos(target_pos)
+	if not target_pos then return false end
+	local p = go.get_position()
+	return p.x == target_pos.x and p.y == target_pos.y
+end
+
+function update(self, dt)
+	if is_target_pos(self.target_pos) and not self.reached_target then
+		self.reached_target = true
+		msg.post("/round_maker", "get_bell_id")
+	end
+end
+
+local function final_msg(id, message)
+	msg.post(id,"score_after_bonus",message)
+	go.delete(".", true)
+end
+
+function fixed_update(self, dt)
+	-- This function is called if 'Fixed Update Frequency' is enabled in the Engine section of game.project
+	-- Can be coupled with fixed updates of the physics simulation if 'Use Fixed Timestep' is enabled in
+	-- Physics section of game.project
+	-- Add update code here
+	-- Learn more: https://defold.com/manuals/script/
+	-- Remove this function if not needed
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("move") then 
+		self.score = message.score
+		label.set_text("#label", tostring(self.score))
+		local pos = go.get_position()
+		self.target_pos = vmath.vector3(pos.x, pos.y + 150, 0)
+		go.animate(".", "position", go.PLAYBACK_ONCE_FORWARD, self.target_pos, go.EASING_INOUTSINE, 2)
+	end
+	if message_id == hash("new_score") then
+		self.score = message.new_score
+		label.set_text("#label", tostring(self.score))
+		msg.post("/round_maker", "get_calculator_id")
+	end
+	if message_id == hash("bell_id") then
+		msg.post(message.bell_id, "give_flying_bonus")
+	end
+	if message_id == hash("calculator_id") then
+		local fn = function () final_msg(message.calculator_id,{new_score=self.score}) end
+		timer.delay(0.6, false, fn)
+	end
+end
+
+function on_input(self, action_id, action)
+end
+
+function on_reload(self)
+end

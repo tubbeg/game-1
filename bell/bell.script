@@ -22,6 +22,8 @@ end
 
 function init(self)
 	self.bell_type = 1
+	self.next_score = nil
+	self.score_id = nil
 end
 
 function final(self)
@@ -51,12 +53,21 @@ function on_message(self, message_id, message, sender)
 	if message_id == hash("die") then
 		go.delete(".", true)
 	end
-	if message_id == hash("add_bonus_to_score") then
+	if message_id == hash("animation_done") then
 		local fn = bell_1
 		if self.bell_type == 2 then fn = bell_2 end
 		if self.bell_type == 3 then fn = bell_3 end
-		local score_msg = {new_score=fn(message.new_score)}
-		msg.post("calculator","score_after_bonus",score_msg)
+		local score_msg = {new_score=fn(self.next_score)}
+		msg.post(self.score_id, "new_score", score_msg)
+		self.score_id = nil
+	end
+	if message_id == hash("add_bonus_to_score") and not self.score_id then
+		self.next_score = message.new_score
+		self.score_id = factory.create("#factory")
+		msg.post(self.score_id,"move", {score=self.next_score})
+	end
+	if message_id == hash("give_flying_bonus") then
+		sprite.play_flipbook("#sprite", "bell_normal_ring")
 	end
 	if message_id == hash("get_bell_descriptors") then
 		local bell_1_str = "x 1.2-1.4"

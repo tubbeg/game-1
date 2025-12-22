@@ -1,0 +1,54 @@
+images {
+  image: "/assets/images/xmas_wall.png"
+}
+animations {
+  id: "New Animation"
+  images {
+    image: "/assets/images/xmas_switch1.png"
+  }
+  images {
+    image: "/assets/images/xmas_switch2.png"
+  }
+  images {
+    image: "/assets/images/xmas_wire1.png"
+  }
+  images {
+    image: "/assets/images/xmas_wire2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+}
+animations {
+  id: "idle_switch"
+  images {
+    image: "/assets/images/xmas_switch2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+}
+animations {
+  id: "activate_switch"
+  images {
+    image: "/assets/images/xmas_switch1.png"
+  }
+  images {
+    image: "/assets/images/xmas_switch2.png"
+  }
+  fps: 2
+}
+animations {
+  id: "idle_wire"
+  images {
+    image: "/assets/images/xmas_wire1.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+}
+animations {
+  id: "wire_press"
+  images {
+    image: "/assets/images/xmas_wire2.png"
+  }
+  images {
+    image: "/assets/images/xmas_wire1.png"
+  }
+  fps: 4
+}
+extrude_borders: 2

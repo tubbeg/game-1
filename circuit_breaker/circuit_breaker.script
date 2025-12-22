@@ -1,7 +1,5 @@
 function init(self)
-	-- Add initialization code here
-	-- Learn more: https://defold.com/manuals/script/
-	-- Remove this function if not needed
+	msg.post(".", "acquire_input_focus")
 end
 
 function final(self)
@@ -29,18 +27,52 @@ function on_message(self, message_id, message, sender)
 	if message_id == hash("die") then
 		go.delete(".", true)
 	end
+	if message_id == hash("animation_done") then
+		if message.id == hash("activate_switch") then 
+			msg.post("calculator", "calc_score")
+		elseif message_id == hash("wire_press") then
+		end
+	end
+end
+
+local function press_on_flip_switch(action, go_pos)
+	-- 32 = width of sprite
+	local x_high = go_pos.x + 32
+	local x_low = go_pos.x - 32
+	local x_ok = x_high > action.x and x_low < action.x
+	local y_high = go_pos.y + 32
+	local y_low = go_pos.y - 32
+	local y_ok = y_high > action.y and y_low < action.y
+	return x_ok and y_ok
+end
+
+local function press_on_wire(action, go_pos)
+	-- 32 = width of sprite
+	-- offset of wire is about 80
+	-- btw these things should definitely not be hardcoded
+	-- writing clean code with a tight deadline => bad idea
+	local compare_pos = {}
+	compare_pos.x = go_pos.x - 80
+	compare_pos.y = go_pos.y
+	local x_high = compare_pos.x + 32
+	local x_low = compare_pos.x - 32
+	local x_ok = x_high > action.x and x_low < action.x
+	local y_high = compare_pos.y + 32
+	local y_low = compare_pos.y - 32
+	local y_ok = y_high > action.y and y_low < action.y
+	return x_ok and y_ok
 end
 
 function on_input(self, action_id, action)
-	-- Add input-handling code here. The game object this script is attached to
-	-- must have acquired input focus:
-	--
-	--    msg.post(".", "acquire_input_focus")
-	--
-	-- All mapped input bindings will be received. Mouse and touch input will
-	-- be received regardless of where on the screen it happened.
-	-- Learn more: https://defold.com/manuals/input/
-	-- Remove this function if not needed
+	if action_id == hash("touch") and action.pressed then
+		local go_pos = go.get_position()
+		if press_on_flip_switch(action, go_pos) then
+			sprite.play_flipbook("#flip_switch", "activate_switch")
+		elseif press_on_wire(action,go_pos) then
+			msg.post("calculator", "cache_watts")
+			sprite.play_flipbook("#wire", "wire_press")
+		end
+	end
 end
 
 function on_reload(self)

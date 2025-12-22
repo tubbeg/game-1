@@ -5,11 +5,21 @@ components {
 embedded_components {
   id: "sprite"
   type: "sprite"
-  data: "default_animation: \"christmas-bell-dummy\"\n"
+  data: "default_animation: \"bell_normal_idle\"\n"
   "material: \"/builtins/materials/sprite.material\"\n"
   "textures {\n"
   "  sampler: \"texture_sampler\"\n"
   "  texture: \"/bell/bell.atlas\"\n"
   "}\n"
+  ""
+  scale {
+    x: 2.0
+    y: 2.0
+  }
+}
+embedded_components {
+  id: "factory"
+  type: "factory"
+  data: "prototype: \"/score/score.go\"\n"
   ""
 }
