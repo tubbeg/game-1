@@ -31,7 +31,7 @@ scale = 0.01
 velocity_threshold = 100.0
 
 [html5]
-scale_mode = stretch
+scale_mode = no_scale
 
 [graphics]
 default_texture_min_filter = nearest

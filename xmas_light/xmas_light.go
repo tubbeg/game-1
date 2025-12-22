@@ -1,6 +1,6 @@
 components {
-  id: "light"
-  component: "/light/light.script"
+  id: "xmas_light"
+  component: "/xmas_light/xmas_light.script"
 }
 embedded_components {
   id: "sprite"
@@ -9,7 +9,7 @@ embedded_components {
   "material: \"/builtins/materials/sprite.material\"\n"
   "textures {\n"
   "  sampler: \"texture_sampler\"\n"
-  "  texture: \"/light/light.atlas\"\n"
+  "  texture: \"/xmas_light/xmas_light.atlas\"\n"
   "}\n"
   ""
   scale {

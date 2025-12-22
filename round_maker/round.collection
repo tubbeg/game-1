@@ -17,7 +17,7 @@ instances {
 }
 instances {
   id: "light2"
-  prototype: "/light/light.go"
+  prototype: "/xmas_light/xmas_light.go"
   position {
     x: 501.0
     y: 164.0
@@ -29,7 +29,7 @@ instances {
 }
 instances {
   id: "light3"
-  prototype: "/light/light.go"
+  prototype: "/xmas_light/xmas_light.go"
   position {
     x: 569.0
     y: 152.0
@@ -37,7 +37,7 @@ instances {
 }
 instances {
   id: "light1"
-  prototype: "/light/light.go"
+  prototype: "/xmas_light/xmas_light.go"
   position {
     x: 428.0
     y: 172.0
